@@ -3,7 +3,6 @@
     padding: 0;
     box-sizing: border-box;
     font-family: "Mukta", sans-serif;
-    background-color: black;
 }
 
 body {
@@ -26,7 +25,38 @@ body {
     
 }
 
+.menu-botoes img {
+    width: 50px;
+    height: 60px;
+}
+
 .menu-botoes a:hover {
     color: #ff0000;
     transition: 0.5s;
 }
+
+.caixa-principal {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 80px;
+    height: 100vh;
+}
+
+.caixa-principal p {
+    color: rgb(159, 161, 160);
+    font-size: 15px;
+}
+
+.caixa-video {
+    position: fixed;
+    top: 0;
+    z-index: -1;
+}
+
+video {
+    min-width: 100vw;
+    min-height: 100vh;
+}
+
+
