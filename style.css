@@ -1,62 +1,340 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
-    font-family: "Mukta", sans-serif;
 }
 
 body {
-    height: 100vh;
-
+    margin: 0;
+    padding: 0;
 }
 
-.menu-botoes {
+
+/* =========================================
+   MENU DE NAVEGAÇÃO - TODAS AS PÁGINAS
+========================================= */
+
+.pagina-inicial .menu-botoes,
+.pagina-templates .menu-botoes,
+.pagina-downloads .menu-botoes {
+
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 30px;
     padding: 20px;
+    width: 100%;
+    min-height: 100px;
 }
 
-.menu-botoes a {
-     color: white;
-    font-size: 20px;
-    cursor: pointer;
-    text-decoration: none;
-    
-}
+/* LOGO */
 
-.menu-botoes img {
+.pagina-inicial .menu-botoes img,
+.pagina-templates .menu-botoes img,
+.pagina-downloads .menu-botoes img {
+
     width: 50px;
     height: 60px;
+    object-fit: contain;
 }
 
-.menu-botoes a:hover {
+/* LINKS DO MENU */
+
+.pagina-inicial .menu-botoes a,
+.pagina-templates .menu-botoes a,
+.pagina-downloads .menu-botoes a {
+
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* EFEITO HOVER */
+
+.pagina-inicial .menu-botoes a:hover,
+.pagina-templates .menu-botoes a:hover,
+.pagina-downloads .menu-botoes a:hover {
+
     color: #ff0000;
-    transition: 0.5s;
 }
 
-.caixa-principal {
+
+/* =========================================
+   PÁGINA INICIAL - INDEX
+========================================= */
+
+.pagina-inicial {
+
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: white;
+    min-height: 100vh;
+}
+
+/* CAIXA PRINCIPAL */
+
+.pagina-inicial .caixa-principal {
+
     display: flex;
     align-items: center;
     justify-content: space-around;
     padding: 80px;
-    height: 100vh;
+    min-height: 80vh;
 }
 
-.caixa-principal p {
+.pagina-inicial .caixa-principal p {
+
     color: rgb(159, 161, 160);
     font-size: 15px;
 }
 
-.caixa-video {
-    position: fixed;
-    top: 0;
-    z-index: -1;
-}
 
-video {
-    min-width: 100vw;
+/* =========================================
+   PÁGINA DE DOWNLOADS
+========================================= */
+
+.pagina-downloads {
+
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: white;
     min-height: 100vh;
 }
 
+/* TÍTULO */
 
+.pagina-downloads h1 {
+
+    text-align: center;
+    font-size: 34px;
+    margin-top: 30px;
+}
+
+/* DESCRIÇÃO */
+
+.pagina-downloads > p {
+
+    text-align: center;
+    font-size: 17px;
+}
+
+/* CATÁLOGO */
+
+.pagina-downloads .catalogo {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* CARTÕES */
+
+.pagina-downloads .produto {
+
+    background: #1f2937;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.pagina-downloads .produto:hover {
+
+    transform: translateY(-5px);
+    background: #374151;
+}
+
+.pagina-downloads .produto img {
+
+    width: 100%;
+    max-width: 200px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.pagina-downloads .produto h2 {
+
+    font-size: 22px;
+}
+
+.pagina-downloads .produto p {
+
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+/* BOTÃO DOWNLOAD */
+
+.pagina-downloads .produto a {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.pagina-downloads .produto a:hover {
+
+    background: #1d4ed8;
+}
+
+
+/* =========================================
+   PÁGINA DE TEMPLATES
+========================================= */
+
+.pagina-templates {
+
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: white;
+    min-height: 100vh;
+}
+
+/* TÍTULO */
+
+.pagina-templates h1 {
+
+    text-align: center;
+    font-size: 34px;
+    margin-top: 30px;
+}
+
+/* DESCRIÇÃO */
+
+.pagina-templates > p {
+
+    text-align: center;
+    font-size: 17px;
+    margin-bottom: 40px;
+}
+
+/* CATÁLOGO */
+
+.pagina-templates .catalogo {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* CARTÕES */
+
+.pagina-templates .produto {
+
+    background: #1f2937;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.pagina-templates .produto:hover {
+
+    transform: translateY(-5px);
+    background: #374151;
+}
+
+.pagina-templates .produto img {
+
+    width: 100%;
+    max-width: 200px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.pagina-templates .produto h2 {
+
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.pagina-templates .produto p {
+
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+/* BOTÕES */
+
+.pagina-templates .produto a {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.pagina-templates .produto a:hover {
+
+    background: #1d4ed8;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE - CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* MENU */
+
+    .pagina-inicial .menu-botoes,
+    .pagina-templates .menu-botoes,
+    .pagina-downloads .menu-botoes {
+
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .pagina-inicial .menu-botoes a,
+    .pagina-templates .menu-botoes a,
+    .pagina-downloads .menu-botoes a {
+
+        font-size: 16px;
+    }
+
+    /* INDEX */
+
+    .pagina-inicial .caixa-principal {
+
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    /* CATÁLOGOS */
+
+    .pagina-downloads .catalogo,
+    .pagina-templates .catalogo {
+
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+}
