@@ -14,7 +14,7 @@ body {
 
 
 /* =========================================
-   MENU DE NAVEGAÇÃO - TODAS AS PÁGINAS
+   MENU DE NAVEGAÇÃO
 ========================================= */
 
 .pagina-inicial .menu-botoes,
@@ -30,8 +30,6 @@ body {
     min-height: 100px;
 }
 
-/* LOGO */
-
 .pagina-inicial .menu-botoes img,
 .pagina-templates .menu-botoes img,
 .pagina-downloads .menu-botoes img {
@@ -40,8 +38,6 @@ body {
     height: 60px;
     object-fit: contain;
 }
-
-/* LINKS DO MENU */
 
 .pagina-inicial .menu-botoes a,
 .pagina-templates .menu-botoes a,
@@ -54,8 +50,6 @@ body {
     transition: 0.3s;
 }
 
-/* EFEITO HOVER */
-
 .pagina-inicial .menu-botoes a:hover,
 .pagina-templates .menu-botoes a:hover,
 .pagina-downloads .menu-botoes a:hover {
@@ -65,7 +59,7 @@ body {
 
 
 /* =========================================
-   PÁGINA INICIAL - INDEX
+   PÁGINA INICIAL
 ========================================= */
 
 .pagina-inicial {
@@ -76,21 +70,223 @@ body {
     min-height: 100vh;
 }
 
-/* CAIXA PRINCIPAL */
 
-.pagina-inicial .caixa-principal {
+/* =========================================
+   APRESENTAÇÃO
+========================================= */
 
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 80px;
-    min-height: 80vh;
+.pagina-inicial .apresentacao {
+
+    width: 100%;
+    max-width: 1250px;
+    margin: 20px auto 60px;
+    padding: 20px;
 }
 
-.pagina-inicial .caixa-principal p {
+.pagina-inicial .apresentacao-titulo {
 
-    color: rgb(159, 161, 160);
-    font-size: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pagina-inicial .apresentacao-titulo h1 {
+
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.pagina-inicial .apresentacao-titulo p {
+
+    color: #9fa1a0;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   ÁLBUM DIGITAL
+========================================= */
+
+.pagina-inicial .slideshow {
+
+    position: relative;
+    width: 100%;
+    height: 480px;
+
+    perspective: 1800px;
+
+    overflow: hidden;
+    border-radius: 18px;
+
+    background: #1f2937;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+
+/* =========================================
+   PÁGINAS DO ÁLBUM
+========================================= */
+
+.pagina-inicial .slide {
+
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: rotateY(0deg);
+    transform-origin: left center;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    pointer-events: none;
+}
+
+.pagina-inicial .slide.ativo {
+
+    opacity: 1;
+    visibility: visible;
+
+    z-index: 2;
+}
+
+
+/* ANIMAÇÃO DE VIRADA */
+
+.pagina-inicial .slide.virando {
+
+    opacity: 1;
+    visibility: visible;
+
+    z-index: 3;
+
+    transform: rotateY(-180deg);
+
+    transition: transform 1.3s ease-in-out;
+}
+
+
+/* =========================================
+   IMAGENS
+========================================= */
+
+.pagina-inicial .slide img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* =========================================
+   EFEITO DE SOMBRA
+========================================= */
+
+.pagina-inicial .slide::after {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(17,24,39,0.95) 0%,
+        rgba(17,24,39,0.65) 45%,
+        rgba(17,24,39,0.05) 100%
+    );
+}
+
+
+/* =========================================
+   CONTEÚDO DOS SLIDES
+========================================= */
+
+.pagina-inicial .slide-conteudo {
+
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    left: 7%;
+
+    transform: translateY(-50%);
+
+    max-width: 480px;
+}
+
+.pagina-inicial .slide-conteudo span {
+
+    display: inline-block;
+
+    background: #2563eb;
+
+    padding: 8px 14px;
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.pagina-inicial .slide-conteudo h2 {
+
+    font-size: 38px;
+    line-height: 1.2;
+
+    margin: 20px 0;
+}
+
+.pagina-inicial .slide-conteudo p {
+
+    color: #d1d5db;
+
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.pagina-inicial .slide-indicadores {
+
+    position: absolute;
+    z-index: 5;
+
+    bottom: 22px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 10px;
+}
+
+.pagina-inicial .indicador {
+
+    width: 28px;
+    height: 5px;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.4);
+
+    transition: 0.4s;
+}
+
+.pagina-inicial .indicador.ativo {
+
+    width: 45px;
+
+    background: #2563eb;
 }
 
 
@@ -106,8 +302,6 @@ body {
     min-height: 100vh;
 }
 
-/* TÍTULO */
-
 .pagina-downloads h1 {
 
     text-align: center;
@@ -115,34 +309,32 @@ body {
     margin-top: 30px;
 }
 
-/* DESCRIÇÃO */
-
 .pagina-downloads > p {
 
     text-align: center;
     font-size: 17px;
 }
 
-/* CATÁLOGO */
-
 .pagina-downloads .catalogo {
 
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 25px;
+
     max-width: 1100px;
+
     margin: 40px auto;
     padding: 0 20px;
 }
-
-/* CARTÕES */
 
 .pagina-downloads .produto {
 
     background: #1f2937;
     padding: 20px;
     border-radius: 12px;
+
     text-align: center;
+
     transition: 0.3s;
 }
 
@@ -157,6 +349,7 @@ body {
     width: 100%;
     max-width: 200px;
     height: 150px;
+
     object-fit: contain;
 }
 
@@ -171,20 +364,22 @@ body {
     font-size: 15px;
 }
 
-/* BOTÃO DOWNLOAD */
-
 .pagina-downloads .produto a {
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     background: #2563eb;
     color: white;
+
     padding: 12px 22px;
     border-radius: 8px;
+
     text-decoration: none;
     margin-top: 12px;
+
     transition: 0.3s;
 }
 
@@ -206,16 +401,12 @@ body {
     min-height: 100vh;
 }
 
-/* TÍTULO */
-
 .pagina-templates h1 {
 
     text-align: center;
     font-size: 34px;
     margin-top: 30px;
 }
-
-/* DESCRIÇÃO */
 
 .pagina-templates > p {
 
@@ -224,26 +415,26 @@ body {
     margin-bottom: 40px;
 }
 
-/* CATÁLOGO */
-
 .pagina-templates .catalogo {
 
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 25px;
+
     max-width: 1100px;
+
     margin: 40px auto;
     padding: 0 20px;
 }
-
-/* CARTÕES */
 
 .pagina-templates .produto {
 
     background: #1f2937;
     padding: 20px;
     border-radius: 12px;
+
     text-align: center;
+
     transition: 0.3s;
 }
 
@@ -258,6 +449,7 @@ body {
     width: 100%;
     max-width: 200px;
     height: 150px;
+
     object-fit: contain;
 }
 
@@ -273,20 +465,22 @@ body {
     font-size: 15px;
 }
 
-/* BOTÕES */
-
 .pagina-templates .produto a {
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     background: #2563eb;
     color: white;
+
     padding: 12px 22px;
     border-radius: 8px;
+
     text-decoration: none;
     margin-top: 12px;
+
     transition: 0.3s;
 }
 
@@ -320,12 +514,35 @@ body {
         font-size: 16px;
     }
 
-    /* INDEX */
+    /* TÍTULO */
 
-    .pagina-inicial .caixa-principal {
+    .pagina-inicial .apresentacao-titulo h1 {
 
-        padding: 20px;
-        flex-direction: column;
+        font-size: 26px;
+    }
+
+    /* ÁLBUM */
+
+    .pagina-inicial .slideshow {
+
+        height: 380px;
+    }
+
+    .pagina-inicial .slide-conteudo {
+
+        left: 7%;
+        right: 7%;
+        max-width: 100%;
+    }
+
+    .pagina-inicial .slide-conteudo h2 {
+
+        font-size: 27px;
+    }
+
+    .pagina-inicial .slide-conteudo p {
+
+        font-size: 15px;
     }
 
     /* CATÁLOGOS */
